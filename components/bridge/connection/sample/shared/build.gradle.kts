@@ -6,8 +6,6 @@ plugins {
     id("kotlinx-serialization")
 }
 
-android.namespace = "com.flipperdevices.bridge.connection.sample.shared"
-
 commonDependencies {
     api(projects.components.core.di)
     api(projects.components.core.log)
@@ -19,9 +17,6 @@ commonDependencies {
     api(projects.components.core.ui.decompose)
     api(projects.components.core.ui.ktx)
     api(projects.components.core.ui.theme)
-
-    api(libs.dagger)
-    api(libs.anvil.utils.annotations)
 
     api(projects.components.bridge.connection.pbutils)
     api(projects.components.bridge.connection.transport.common.api)

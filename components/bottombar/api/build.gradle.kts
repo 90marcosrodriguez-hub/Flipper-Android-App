@@ -1,18 +1,19 @@
 plugins {
-    id("flipper.android-compose")
+    id("flipper.multiplatform-compose")
+    id("flipper.multiplatform-dependencies")
 }
 
-android.namespace = "com.flipperdevices.bottombar.api"
-
-dependencies {
-    implementation(libs.compose.ui)
+androidDependencies {
     implementation(projects.components.deeplink.api)
     implementation(projects.components.core.ui.decompose)
 
     implementation(libs.decompose)
 
     // Testing
-    testImplementation(projects.components.core.test)
-    testImplementation(libs.junit)
-    testImplementation(libs.mockito.kotlin)
+}
+
+androidHostTestDependencies {
+    implementation(projects.components.core.test)
+    implementation(libs.junit)
+    implementation(libs.mockito.kotlin)
 }

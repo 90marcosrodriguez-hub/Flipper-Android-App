@@ -1,12 +1,11 @@
 plugins {
-    id("flipper.android-lib")
+    id("flipper.multiplatform")
+    id("flipper.multiplatform-dependencies")
     id("flipper.anvil")
     id("kotlinx-serialization")
 }
 
-android.namespace = "com.flipperdevices.share.cryptostorage"
-
-dependencies {
+androidDependencies {
     implementation(projects.components.share.api)
 
     implementation(projects.components.core.di)
@@ -32,9 +31,12 @@ dependencies {
     implementation(libs.ktor.negotiation)
 
     // Testing
-    testImplementation(libs.junit)
-    testImplementation(libs.kotlin.coroutines.test)
-    testImplementation(libs.roboelectric)
-    testImplementation(libs.ktx.testing)
-    testImplementation(libs.mockk)
+}
+
+androidHostTestDependencies {
+    implementation(libs.junit)
+    implementation(libs.kotlin.coroutines.test)
+    implementation(libs.roboelectric)
+    implementation(libs.ktx.testing)
+    implementation(libs.mockk)
 }

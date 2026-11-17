@@ -1,10 +1,8 @@
 plugins {
     id("flipper.multiplatform-compose")
     id("flipper.multiplatform-dependencies")
-    id("flipper.anvil-multiplatform")
+    id("flipper.anvil")
 }
-
-android.namespace = "com.flipperdevices.bridge.synchronization.ui"
 
 commonDependencies {
     implementation(projects.components.bridge.synchronization.api)

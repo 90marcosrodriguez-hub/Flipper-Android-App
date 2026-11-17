@@ -19,13 +19,14 @@ import com.flipperdevices.core.log.error
 import com.flipperdevices.core.log.info
 import com.flipperdevices.inappnotification.api.InAppNotificationStorage
 import com.flipperdevices.inappnotification.api.model.InAppNotification
-import com.flipperdevices.selfupdater.api.BuildConfig
+import com.flipperdevices.core.buildkonfig.BuildKonfig
 import com.flipperdevices.selfupdater.api.SelfUpdaterSourceApi
 import com.flipperdevices.selfupdater.models.SelfUpdateResult
-import com.squareup.anvil.annotations.ContributesBinding
-import javax.inject.Inject
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.binding
 
-@ContributesBinding(AppGraph::class, SelfUpdaterSourceApi::class)
+@ContributesBinding(AppGraph::class, binding<SelfUpdaterSourceApi>())
 class SelfUpdaterThirdParty @Inject constructor(
     context: Context,
     private val updateParser: SelfUpdateParserApi,
@@ -35,7 +36,7 @@ class SelfUpdaterThirdParty @Inject constructor(
 
     private val nameParser = updateParser.getName()
     override val TAG: String get() = "SelfUpdaterThirdParty"
-    override fun getInstallSourceName() = "$nameParser/${BuildConfig.BUILD_TYPE}"
+    override fun getInstallSourceName() = "$nameParser/${BuildKonfig.BUILD_TYPE}"
     override fun isSelfUpdateCanManualCheck(): Boolean = true
 
     private var downloadId: Long? = null

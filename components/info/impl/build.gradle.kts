@@ -1,13 +1,12 @@
 plugins {
-    id("flipper.android-compose")
+    id("flipper.multiplatform-compose")
+    id("flipper.multiplatform-dependencies")
     id("flipper.anvil")
     id("kotlin-parcelize")
     id("kotlinx-serialization")
 }
 
-android.namespace = "com.flipperdevices.info.impl"
-
-dependencies {
+androidDependencies {
     implementation(projects.components.core.di)
     implementation(projects.components.core.markdown)
     implementation(projects.components.core.ktx)
@@ -57,11 +56,6 @@ dependencies {
 
     implementation(libs.appcompat)
 
-    implementation(libs.compose.ui)
-    implementation(libs.compose.material)
-    implementation(libs.compose.tooling)
-    implementation(libs.compose.foundation)
-
     implementation(libs.bundles.decompose)
     implementation(libs.bundles.essenty)
 
@@ -77,11 +71,14 @@ dependencies {
     implementation(libs.ble.scan)
 
     // Testing
-    testImplementation(projects.components.core.test)
-    testImplementation(libs.junit)
-    testImplementation(libs.mockk)
-    testImplementation(libs.ktx.testing)
-    testImplementation(libs.roboelectric)
-    testImplementation(libs.lifecycle.test)
-    testImplementation(libs.kotlin.coroutines.test)
+}
+
+androidHostTestDependencies {
+    implementation(projects.components.core.test)
+    implementation(libs.junit)
+    implementation(libs.mockk)
+    implementation(libs.ktx.testing)
+    implementation(libs.roboelectric)
+    implementation(libs.lifecycle.test)
+    implementation(libs.kotlin.coroutines.test)
 }

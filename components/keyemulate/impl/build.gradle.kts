@@ -1,11 +1,10 @@
 plugins {
-    id("flipper.android-compose")
+    id("flipper.multiplatform-compose")
+    id("flipper.multiplatform-dependencies")
     id("flipper.anvil")
 }
 
-android.namespace = "com.flipperdevices.keyemulate.impl"
-
-dependencies {
+androidDependencies {
     implementation(projects.components.keyemulate.api)
     implementation(projects.components.keyparser.api)
     implementation(projects.components.screenstreaming.api)
@@ -33,10 +32,6 @@ dependencies {
     implementation(projects.components.rootscreen.api)
 
     // Compose
-    implementation(libs.compose.ui)
-    implementation(libs.compose.tooling)
-    implementation(libs.compose.foundation)
-    implementation(libs.compose.material)
     implementation(libs.compose.placeholder)
     implementation(libs.bundles.decompose)
 
@@ -49,10 +44,13 @@ dependencies {
     implementation(libs.lifecycle.runtime.ktx)
 
     // Testing
-    testImplementation(projects.components.core.test)
-    testImplementation(libs.junit)
-    testImplementation(libs.kotlin.coroutines.test)
-    testImplementation(libs.roboelectric)
-    testImplementation(libs.ktx.testing)
-    testImplementation(libs.mockk)
+}
+
+androidHostTestDependencies {
+    implementation(projects.components.core.test)
+    implementation(libs.junit)
+    implementation(libs.kotlin.coroutines.test)
+    implementation(libs.roboelectric)
+    implementation(libs.ktx.testing)
+    implementation(libs.mockk)
 }

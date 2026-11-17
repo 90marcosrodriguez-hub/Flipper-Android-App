@@ -3,24 +3,25 @@ package com.flipperdevices.bridge.synchronization.impl.api
 import androidx.datastore.core.DataStore
 import com.flipperdevices.bridge.synchronization.api.SynchronizationApi
 import com.flipperdevices.bridge.synchronization.api.SynchronizationState
-import com.flipperdevices.bridge.synchronization.impl.BuildConfig
+import com.flipperdevices.core.buildkonfig.BuildKonfig
 import com.flipperdevices.bridge.synchronization.impl.SynchronizationTask
 import com.flipperdevices.core.di.AppGraph
 import com.flipperdevices.core.ktx.jre.runBlockingWithLog
 import com.flipperdevices.core.log.LogTagProvider
 import com.flipperdevices.core.log.info
 import com.flipperdevices.core.preference.pb.Settings
-import com.squareup.anvil.annotations.ContributesBinding
+import dev.zacsweers.metro.ContributesBinding
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import java.util.concurrent.atomic.AtomicBoolean
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.binding
 
-@Singleton
-@ContributesBinding(AppGraph::class, SynchronizationApi::class)
+@SingleIn(AppGraph::class)
+@ContributesBinding(AppGraph::class, binding<SynchronizationApi>())
 @Suppress("LongParameterList")
 class SynchronizationApiImpl @Inject constructor(
     private val synchronizationTaskBuilder: SynchronizationTask.Builder,
@@ -45,7 +46,7 @@ class SynchronizationApiImpl @Inject constructor(
             info { "Synchronization skipped, because we already in synchronization" }
             return
         }
-        if (BuildConfig.DEBUG && !force) { // Option only for debug build
+        if (BuildKonfig.CRASH_APP_ON_FAILED_CHECKS && !force) { // Option only for debug build
             if (runBlockingWithLog { dataStore.data.first().skip_auto_sync_in_debug }) {
                 return
             }

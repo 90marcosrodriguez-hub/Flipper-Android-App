@@ -1,11 +1,10 @@
 plugins {
-    id("flipper.android-compose")
+    id("flipper.multiplatform-compose")
+    id("flipper.multiplatform-dependencies")
     id("flipper.anvil")
 }
 
-android.namespace = "com.flipperdevices.infrared.editor"
-
-dependencies {
+androidDependencies {
     implementation(projects.components.infrared.api)
     implementation(projects.components.infrared.utils)
     implementation(projects.components.keyscreen.api)
@@ -32,10 +31,6 @@ dependencies {
     implementation(projects.components.core.ui.lifecycle)
 
     // Compose
-    implementation(libs.compose.ui)
-    implementation(libs.compose.tooling)
-    implementation(libs.compose.foundation)
-    implementation(libs.compose.material)
     implementation(libs.bundles.decompose)
     implementation(libs.compose.drag.drop)
 
@@ -46,12 +41,15 @@ dependencies {
     implementation(libs.kotlin.immutable.collections)
 
     // Testing
-    testImplementation(projects.components.core.buildKonfig)
-    testImplementation(projects.components.core.test)
-    testImplementation(libs.junit)
-    testImplementation(libs.mockk)
-    testImplementation(libs.ktx.testing)
-    testImplementation(libs.roboelectric)
-    testImplementation(libs.lifecycle.test)
-    testImplementation(libs.kotlin.coroutines.test)
+}
+
+androidHostTestDependencies {
+    implementation(projects.components.core.buildKonfig)
+    implementation(projects.components.core.test)
+    implementation(libs.junit)
+    implementation(libs.mockk)
+    implementation(libs.ktx.testing)
+    implementation(libs.roboelectric)
+    implementation(libs.lifecycle.test)
+    implementation(libs.kotlin.coroutines.test)
 }

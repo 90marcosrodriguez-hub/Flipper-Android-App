@@ -1,10 +1,8 @@
 plugins {
     id("flipper.multiplatform")
     id("flipper.multiplatform-dependencies")
-    id("flipper.anvil-multiplatform")
+    id("flipper.anvil")
 }
-
-android.namespace = "com.flipperdevices.metric.noop"
 
 commonDependencies {
     implementation(projects.components.analytics.metric.api)

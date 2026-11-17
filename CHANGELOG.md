@@ -3,7 +3,13 @@
 # 1.8.2 - In Progress
 
 - [Feature] Migrate app onto new BLE api
-- [Fix] Fix CI for desktop sample app
+- [Feature] Replaced old android library with multiplatform
+- [FIX] Fix CI for desktop sample app
+- [Refactor] Migrate to metro DI
+- [Refactor] Update build-logic
+- [Refactor] Update project dependencies
+- [Refactor] Add BuildFetch
+- [CI] Add isolated-projects support
 
 
 # 1.8.1

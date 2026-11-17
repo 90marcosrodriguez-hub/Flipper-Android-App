@@ -1,11 +1,10 @@
 plugins {
-    id("flipper.android-lib")
+    id("flipper.multiplatform")
+    id("flipper.multiplatform-dependencies")
     id("flipper.anvil")
 }
 
-android.namespace = "com.flipperdevices.bridge"
-
-dependencies {
+androidDependencies {
     implementation(projects.components.core.log)
     implementation(projects.components.core.ktx)
     implementation(projects.components.core.di)
@@ -29,13 +28,16 @@ dependencies {
     implementation(libs.fastutil)
 
     // Testing
-    testImplementation(projects.components.core.test)
-    testImplementation(projects.components.core.buildKonfig)
-    testImplementation(libs.junit)
-    testImplementation(libs.mockk)
-    testImplementation(libs.mockito.kotlin)
-    testImplementation(libs.ktx.testing)
-    testImplementation(libs.roboelectric)
-    testImplementation(libs.lifecycle.test)
-    testImplementation(libs.kotlin.coroutines.test)
+}
+
+androidHostTestDependencies {
+    implementation(projects.components.core.test)
+    implementation(projects.components.core.buildKonfig)
+    implementation(libs.junit)
+    implementation(libs.mockk)
+    implementation(libs.mockito.kotlin)
+    implementation(libs.ktx.testing)
+    implementation(libs.roboelectric)
+    implementation(libs.lifecycle.test)
+    implementation(libs.kotlin.coroutines.test)
 }

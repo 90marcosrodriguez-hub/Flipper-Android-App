@@ -1,10 +1,8 @@
 plugins {
     id("flipper.multiplatform-compose")
     id("flipper.multiplatform-dependencies")
-    id("flipper.anvil-multiplatform")
+    id("flipper.anvil")
 }
-
-android.namespace = "com.flipperdevices.shake2report.noop"
 
 commonDependencies {
     implementation(projects.components.analytics.shake2report.api)

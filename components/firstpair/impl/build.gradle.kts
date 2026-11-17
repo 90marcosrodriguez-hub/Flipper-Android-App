@@ -1,13 +1,13 @@
 plugins {
-    id("flipper.android-compose")
+    id("flipper.multiplatform-compose")
+    id("flipper.multiplatform-dependencies")
     id("flipper.anvil")
     id("kotlinx-serialization")
 }
 
-android.namespace = "com.flipperdevices.firstpair.impl"
-
-dependencies {
+androidDependencies {
     implementation(projects.components.firstpair.api)
+    implementation(projects.components.core.buildKonfig)
     implementation(projects.components.core.di)
     implementation(projects.components.core.log)
     implementation(projects.components.core.ktx)
@@ -35,10 +35,6 @@ dependencies {
     implementation(libs.kotlin.immutable.collections)
 
     // Compose
-    implementation(libs.compose.ui)
-    implementation(libs.compose.tooling)
-    implementation(libs.compose.foundation)
-    implementation(libs.compose.material)
     implementation(libs.compose.swipetorefresh)
     implementation(libs.compose.activity)
     implementation(libs.bundles.decompose)
@@ -47,12 +43,15 @@ dependencies {
     implementation(libs.ktx)
 
     // Testing
-    testImplementation(projects.components.core.test)
-    testImplementation(projects.components.core.buildKonfig)
-    testImplementation(libs.junit)
-    testImplementation(libs.mockk)
-    testImplementation(libs.ktx.testing)
-    testImplementation(libs.roboelectric)
-    testImplementation(libs.lifecycle.test)
-    testImplementation(libs.kotlin.coroutines.test)
+}
+
+androidHostTestDependencies {
+    implementation(projects.components.core.test)
+    implementation(projects.components.core.buildKonfig)
+    implementation(libs.junit)
+    implementation(libs.mockk)
+    implementation(libs.ktx.testing)
+    implementation(libs.roboelectric)
+    implementation(libs.lifecycle.test)
+    implementation(libs.kotlin.coroutines.test)
 }

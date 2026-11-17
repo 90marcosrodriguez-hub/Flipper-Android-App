@@ -1,30 +1,12 @@
-import com.flipperdevices.buildlogic.ApkConfig.COUNTLY_APP_KEY
-import com.flipperdevices.buildlogic.ApkConfig.COUNTLY_URL
-
 plugins {
-    id("flipper.android-lib")
+    id("flipper.multiplatform")
+    id("flipper.multiplatform-dependencies")
     id("flipper.anvil")
-    id("flipper.protobuf")
+    id("flipper.wire")
 }
 
-android.namespace = "com.flipperdevices.metric.impl"
-android {
-    buildTypes {
-        defaultConfig {
-            buildConfigField(
-                "String",
-                "COUNTLY_URL",
-                "\"${COUNTLY_URL}\""
-            )
-            buildConfigField(
-                "String",
-                "COUNTLY_APP_KEY",
-                "\"${COUNTLY_APP_KEY}\""
-            )
-        }
-    }
-}
-dependencies {
+androidDependencies {
+    implementation(projects.components.core.buildKonfig)
     implementation(projects.components.analytics.metric.api)
 
     implementation(projects.components.core.di)

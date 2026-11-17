@@ -6,9 +6,11 @@ import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import coil3.request.crossfade
 import coil3.svg.SvgDecoder
-import com.flipperdevices.app.di.DaggerMergedAppComponent
+import com.flipperdevices.app.di.AppComponent
+import dev.zacsweers.metro.createGraphFactory
 import com.flipperdevices.app.di.MainComponent
 import com.flipperdevices.core.activityholder.CurrentActivityHolder
+import com.flipperdevices.core.buildkonfig.BuildKonfig
 import com.flipperdevices.core.di.ApplicationParams
 import com.flipperdevices.core.di.ComponentHolder
 import com.flipperdevices.core.di.provideDelegate
@@ -30,27 +32,27 @@ class FlipperApplication : Application(), SingletonImageLoader.Factory, LogTagPr
 
         CurrentActivityHolder.register(this)
 
-        val appComponent = DaggerMergedAppComponent.factory()
+        val appComponent = createGraphFactory<AppComponent.Factory>()
             .create(
                 context = this,
                 application = this,
                 scope = applicationScope,
                 ApplicationParams(
                     startApplicationClass = SingleActivity::class,
-                    version = BuildConfig.VERSION_NAME
+                    version = BuildKonfig.VERSION_NAME
                 )
             )
 
         ComponentHolder.components += appComponent
 
-        if (BuildConfig.INTERNAL) {
+        if (BuildKonfig.IS_LOG_ENABLED) {
             Timber.plant(Timber.DebugTree())
-            val shake2report = ComponentHolder.component<MainComponent>().shake2report.get()
+            val shake2report = ComponentHolder.component<MainComponent>().shake2report.invoke()
             shake2report.init()
         }
         setUp()
 
-        info { "Start Flipper Application with version ${BuildConfig.VERSION_NAME}" }
+        info { "Start Flipper Application with version ${BuildKonfig.VERSION_NAME}" }
     }
 
     private fun setUp() {
@@ -63,8 +65,8 @@ class FlipperApplication : Application(), SingletonImageLoader.Factory, LogTagPr
         } catch (e: Exception) {
             error(e) { "Failed init notification api" }
         }
-        component.permissionRequestHandlerImpl.get().register(this)
-        component.fConnectionService.get().onApplicationInit()
+        component.permissionRequestHandlerImpl.invoke().register(this)
+        component.fConnectionService.invoke().onApplicationInit()
     }
 
     override fun newImageLoader(context: PlatformContext): ImageLoader {

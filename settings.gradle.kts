@@ -19,6 +19,21 @@ dependencyResolutionManagement {
     }
 }
 
+buildCache {
+    remote<HttpBuildCache> {
+        isEnabled = providers.gradleProperty("flipper_buildfetch_token").isPresent
+
+        url = uri("https://cache.eu-central-a.buildfetch.com/WVl8kn/gradle/")
+
+        credentials {
+            username = "token-auth"
+            password = providers.gradleProperty("flipper_buildfetch_token").orNull
+        }
+
+        isPush = providers.gradleProperty("flipper_buildfetch_write_enabled").orNull.toBoolean()
+    }
+}
+
 rootProject.name = "FlipperApp"
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
@@ -95,8 +110,6 @@ include(
     ":components:bridge:connection:feature:emulate:impl",
 
     ":components:filemngr:util",
-    ":components:filemanager:api",
-    ":components:filemanager:impl",
     ":components:filemngr:ui-components",
     ":components:filemngr:main:api",
     ":components:filemngr:main:impl",
@@ -244,9 +257,7 @@ include(
     ":components:wearable:sync:handheld:noop",
     ":components:wearable:emulate:wear:api",
     ":components:wearable:emulate:wear:impl",
-    ":components:wearable:emulate:handheld:api",
     ":components:wearable:emulate:handheld:impl",
-    ":components:wearable:emulate:handheld:noop",
     ":components:wearable:emulate:common",
     ":components:wearable:wearrootscreen:api",
     ":components:wearable:wearrootscreen:impl",

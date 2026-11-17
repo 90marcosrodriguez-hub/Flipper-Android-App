@@ -1,11 +1,10 @@
 plugins {
-    id("flipper.android-lib")
+    id("flipper.multiplatform")
+    id("flipper.multiplatform-dependencies")
     id("flipper.anvil")
 }
 
-android.namespace = "com.flipperdevices.faphub.installation.stateprovider.impl"
-
-dependencies {
+androidDependencies {
     implementation(projects.components.faphub.installation.stateprovider.api)
 
     implementation(projects.components.core.di)
@@ -22,8 +21,11 @@ dependencies {
     implementation(libs.kotlin.immutable.collections)
 
     // Testing
-    testImplementation(projects.components.core.test)
-    testImplementation(libs.junit)
-    testImplementation(libs.mockk)
-    testImplementation(libs.kotlin.coroutines.test)
+}
+
+androidHostTestDependencies {
+    implementation(projects.components.core.test)
+    implementation(libs.junit)
+    implementation(libs.mockk)
+    implementation(libs.kotlin.coroutines.test)
 }
